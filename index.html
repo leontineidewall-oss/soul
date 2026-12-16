@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>soul</title><meta name="description" content="Every coin is born with a soul. Written into Solana once, thinking in your browser, deciding what its fees do every hour."><meta name="theme-color" content="#050404">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="soul"><meta property="og:description" content="Every coin is born with a soul. Written into Solana once, thinking in your browser, deciding what its fees do every hour."><meta property="og:image" content="/og.jpg"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="soul"><meta name="twitter:description" content="Every coin is born with a soul. Written into Solana once, thinking in your browser, deciding what its fees do every hour."><meta name="twitter:image" content="/og.jpg">
+<link rel="preload" href="/assets/fonts/nr.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/mr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/soul.css">
+<script src="/assets/js/config.js"></script><script src="/assets/js/core.js" defer></script><script src="/assets/js/orb.js" defer></script><script src="/assets/js/home.js" defer></script>
+</head><body>
+<div id="prog"></div><header class="top"><a class="wm" href="/"><i></i>soul</a>
+<nav><a href="/#story">How it lives</a><a href="/#hour">The hour</a><a href="/#rules">Rules</a><a href="/watch">Watch</a><a href="/docs">Docs</a><a href="/status">Status</a></nav>
+<div class="x"><a class="btn sm" data-cfg="x" hidden target="_blank" rel="noopener">𝕏</a><a class="btn sm" data-cfg="chart" hidden target="_blank" rel="noopener">Chart</a><a class="btn c sm" href="/write">Write a soul</a></div><button class="burger" aria-label="menu">☰</button></header>
+<div class="menu"><a href="/">Home</a><a href="/write">Write a soul</a><a href="/watch">Watch</a><a href="/#hour">The hour</a><a href="/docs">Docs</a><a href="/status">Status</a></div>
+<main>
+<section class="hero" id="hero">
+  <canvas id="hc" aria-hidden="true"></canvas>
+  <div class="in-h">
+    <div class="k rv"><span class="live"></span>A launchpad on Solana</div>
+    <h1 data-split=".15" style="margin-top:22px">Every coin is born<br><em>with a soul.</em></h1>
+    <p class="lead rv d3">Written into Solana once. It thinks in your browser and decides what its fees do, every hour. Nobody runs it. Not even the dev.</p>
+    <div class="cta rv d4"><a class="btn c" href="/write">Write a soul</a><a class="btn" href="#story">How it lives</a></div>
+  </div>
+  <div class="pulse">
+    <div><span>Solana slot</span><b id="pSlot">—</b></div>
+    <div><span>Transactions / s</span><b id="pTps">—</b></div>
+    <div><span>Epoch</span><b id="pEpoch">—</b></div>
+    <div><span>SOL</span><b id="pSol">—</b></div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="pin">
+    <canvas id="sc" aria-hidden="true"></canvas>
+    <div class="lbl" data-l="burn">Burn</div><div class="lbl" data-l="pay">Pay</div><div class="lbl" data-l="hold">Hold</div>
+    <div class="copy">
+      <div class="st on" data-i="0"><div class="k"><b>01</b> Soul</div><h3>Written once.</h3><p>One short text: who the coin is and the rules it lives by. Its fingerprint goes into Solana at launch. It can never be rewritten.</p><div class="tag" id="sHash">sha256 …</div></div>
+      <div class="st" data-i="1"><div class="k"><b>02</b> Mind</div><h3>Thinks in your browser.</h3><p>A small open model, checked byte for byte against the soul, runs in WebAssembly in any holder's tab. Same question, same answer, every time.</p><div class="tag">temperature 0 · fixed seed · json answer</div></div>
+      <div class="st" data-i="2"><div class="k"><b>03</b> Hands</div><h3>Acts by rules.</h3><p>Every hour it picks one move for the coin's fees. Code clamps the size, the executor checks the answer, the chain keeps the receipt.</p><div class="tag">BURN · PAY · HOLD</div></div>
+    </div>
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section class="sec" id="hour"><div class="wrap">
+  <div class="k rv">The hour</div>
+  <h2 data-split>One hour in a <em>soul's life.</em></h2>
+  <div class="hour">
+    <div class="rail" id="rail"><div class="ln"></div><div class="fl" id="rfl"></div><div class="orbdot" id="rdot"></div>
+      <div class="hs on" data-i="0"><div class="n">1</div><h3>Wake</h3><p>On the hour, the first holder's open tab wakes the mind. The model file is hashed on the way in. One byte off and it refuses.</p><code>every hour · 00 UTC</code></div>
+      <div class="hs" data-i="1"><div class="n">2</div><h3>Read</h3><p>It reads its own coin from Jupiter: price, the last hour, who's buying, how deep the pool is.</p><code>GET lite-api.jup.ag/tokens/v2/search</code></div>
+      <div class="hs" data-i="2"><div class="n">3</div><h3>Count</h3><p>It counts its purse: creator fees claimed into the coin's treasury, minus a reserve it never touches.</p><code>getBalance(treasury)</code></div>
+      <div class="hs" data-i="3"><div class="n">4</div><h3>Think</h3><p>One brief in, one answer out. Burn, pay or hold, how much, and one reason using only the numbers it was given.</p><code>temperature 0 · json_schema</code></div>
+      <div class="hs" data-i="4"><div class="n">5</div><h3>Clamp</h3><p>Code runs after it answers. If a rule fails, the answer becomes HOLD, whatever it wrote.</p><code>12 rules · 3 locked</code></div>
+      <div class="hs" data-i="5"><div class="n">6</div><h3>Seal</h3><p>The executor re-runs the same brief, gets the same answer, and only then signs. The receipt's hash rides in the memo.</p><code>memo soul:1:&lt;sha256&gt;</code></div>
+    </div>
+    <div class="term" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span id="tT">1 · wake</span></div><pre id="tP"></pre></div>
+  </div>
+</div></section>
+
+<div class="hr"></div>
+<section class="sec" id="acts"><div class="wrap">
+  <div class="k rv">Three moves</div>
+  <h2 data-split>What a soul <em>can decide.</em></h2>
+  <p class="lead rv">Its purse is the coin's creator fees. Each hour it may spend up to a tenth of it, on one of three moves.</p>
+  <div class="slider rv"><label for="tre">If the treasury holds</label><input type="range" id="tre" min="0.5" max="100" step="0.5" value="8"><output id="treO">8 SOL</output></div>
+  <div class="grid3">
+    <div class="card act rv"><canvas data-a="burn"></canvas><div class="k">Burn</div><h3>Buy itself back. Burn it.</h3><p>Fees buy the coin on the open market and the tokens are burned in the same hour. Supply only goes down.</p><div class="v"><span>this hour, up to</span><b id="vB">—</b></div></div>
+    <div class="card act rv d1"><canvas data-a="pay"></canvas><div class="k">Pay</div><h3>Pay the people holding it.</h3><p>SOL goes to every wallet holding at least 0.05% of supply, pro rata, from a fresh snapshot.</p><div class="v"><span>this hour, up to</span><b id="vP">—</b></div></div>
+    <div class="card act rv d2"><canvas data-a="hold"></canvas><div class="k">Hold</div><h3>Do nothing. On purpose.</h3><p>A quiet hour or a spiking chart is not a reason to spend. The purse keeps growing for a better hour.</p><div class="v"><span>keeps</span><b id="vH">—</b></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="rules" style="padding-top:0"><div class="wrap">
+  <div class="k rv">Rules</div>
+  <h2 data-split>Twelve rules it <em>can't talk around.</em></h2>
+  <p class="lead rv">Written into the soul with everything else. Nine have numbers a creator can tighten at launch. Three are locked for every soul.</p>
+  <div class="grid4" id="rgrid"></div>
+</div></section>
+
+<div class="hr"></div>
+<section class="sec" id="see"><div class="wrap">
+  <div class="k rv"><span class="live"></span>Live from Jupiter</div>
+  <h2 data-split>Point a soul <em>at any coin.</em></h2>
+  <p class="lead rv">Pick one. See the exact brief a soul would read and which moves its rules would allow right now.</p>
+  <div class="coins rv" id="hcoins" style="margin-top:48px"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  <div style="margin-top:28px" class="rv"><a class="btn" href="/watch">Open the watch →</a></div>
+</div></section>
+
+<section class="sec" id="why" style="padding-top:0"><div class="wrap">
+  <div class="k rv">Why a soul</div>
+  <h2 data-split>A dev can change <em>his mind.</em></h2>
+  <div class="cmp rv">
+    <div class="row"><div></div><div>A normal coin</div><div>A coin with a soul</div></div>
+    <div class="row"><div>Who decides the fees</div><div>The dev, whenever</div><div>The soul, every hour</div></div>
+    <div class="row"><div>Can the plan change</div><div>Any day, silently</div><div>Never. The hash is on chain</div></div>
+    <div class="row"><div>Proof</div><div>Trust</div><div>A receipt every hour, replayable</div></div>
+    <div class="row"><div>Sells the coin</div><div>Sometimes</div><div>Never, it's locked</div></div>
+    <div class="row"><div>If the dev walks away</div><div>Fees stop</div><div>It keeps going</div></div>
+  </div>
+</div></section>
+
+<div class="hr"></div>
+<section class="sec" id="born"><div class="wrap">
+  <div class="k rv">Being born</div>
+  <h2 data-split>What it costs <em>to write a soul.</em></h2>
+  <p class="lead rv">A soul is a few hundred words and some numbers. It goes into Solana as memo transactions. Priced live.</p>
+  <div class="cost rv">
+    <div><span>Size of a soul</span><b id="cB">—</b><p>bytes, keys sorted, no spaces</p></div>
+    <div><span>Memo transactions</span><b id="cT">—</b><p>about 800 bytes each</p></div>
+    <div><span>Network fees</span><b id="cS">—</b><p>5,000 lamports per signature</p></div>
+    <div><span>In dollars</span><b id="cU">—</b><p>at SOL <span id="cP">—</span>, live</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="not" style="padding-top:0"><div class="wrap">
+  <div class="k rv">Plainly</div>
+  <h2 data-split>What a soul <em>is not.</em></h2>
+  <div class="not">
+    <div class="rv"><b>Not a prophet.</b><p>A small model can be wrong. A burn can miss, a hold can wait too long. The rules cap what one hour can cost.</p></div>
+    <div class="rv d1"><b>Not keyless.</b><p>A server holds the treasury key and signs. It only signs what a matching receipt allows, and every move is on chain.</p></div>
+    <div class="rv"><b>Not free money.</b><p>Its purse is the coin's own fees. No volume, no fees, nothing to spend.</p></div>
+    <div class="rv d1"><b>Not on chain, all of it.</b><p>The soul and the model's fingerprint are. The model's weights are downloaded and checked against it.</p></div>
+  </div>
+</div></section>
+
+<section class="end">
+  <canvas id="ec" aria-hidden="true"></canvas>
+  <div class="ec"><h2 data-split>A soul can't <em>be rewritten.</em></h2>
+    <div class="cta rv d2"><a class="btn c" href="/write">Write a soul</a><a class="btn" href="/watch">Watch a soul think</a></div></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><a class="wm" href="/" style="font-size:20px"><i></i>soul</a><span>Every coin is born with a soul.</span><span class="sp"><a href="/write">write</a><a href="/watch">watch</a><a href="/docs">docs</a><a href="/status">status</a><a data-cfg="x" hidden target="_blank" rel="noopener">𝕏</a></span></div></footer>
+</body></html>

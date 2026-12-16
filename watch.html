@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>soul · Watch</title><meta name="description" content="Point a soul at any live Solana coin. The brief it would read, and the moves its rules allow right now."><meta name="theme-color" content="#050404">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="soul · Watch"><meta property="og:description" content="Point a soul at any live Solana coin. The brief it would read, and the moves its rules allow right now."><meta property="og:image" content="/og.jpg"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="soul · Watch"><meta name="twitter:description" content="Point a soul at any live Solana coin. The brief it would read, and the moves its rules allow right now."><meta name="twitter:image" content="/og.jpg">
+<link rel="preload" href="/assets/fonts/nr.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/mr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/soul.css">
+<script src="/assets/js/config.js"></script><script src="/assets/js/core.js" defer></script><script src="/assets/js/watch.js" defer></script>
+</head><body>
+<div id="prog"></div><header class="top"><a class="wm" href="/"><i></i>soul</a>
+<nav><a href="/#story">How it lives</a><a href="/#hour">The hour</a><a href="/#rules">Rules</a><a href="/watch">Watch</a><a href="/docs">Docs</a><a href="/status">Status</a></nav>
+<div class="x"><a class="btn sm" data-cfg="x" hidden target="_blank" rel="noopener">𝕏</a><a class="btn sm" data-cfg="chart" hidden target="_blank" rel="noopener">Chart</a><a class="btn c sm" href="/write">Write a soul</a></div><button class="burger" aria-label="menu">☰</button></header>
+<div class="menu"><a href="/">Home</a><a href="/write">Write a soul</a><a href="/watch">Watch</a><a href="/#hour">The hour</a><a href="/docs">Docs</a><a href="/status">Status</a></div>
+<main><div class="wrap">
+<section class="ph">
+  <div class="k rv"><span class="live"></span>Live from Jupiter</div>
+  <h1 data-split style="margin-top:18px">Watch a soul <em>think.</em></h1>
+  <p class="lead rv d2">Pick any live coin. See the brief a soul would read about it and the moves its rules allow this hour.</p>
+</section>
+<div class="watch">
+  <div class="rv">
+    <div class="tabs"><button class="tab on" data-k="trending">Trending</button><button class="tab" data-k="organic">Organic</button><button class="tab" data-k="new">New</button>
+      <form class="srch" id="sf"><input id="sq" placeholder="Symbol or mint address" autocomplete="off" spellcheck="false"><button class="btn sm" type="submit">Find</button></form></div>
+    <div class="coins" id="list" style="margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"></div>
+    <p class="note" id="upd"></p>
+  </div>
+  <div class="panel rv d1" id="pan">
+    <div class="hd"><span class="ic" id="pi"></span><div><b id="pn">Pick a coin</b><div class="mono dim" style="font-size:12px" id="pm">—</div></div><a class="btn sm" id="pj" style="margin-left:auto" target="_blank" rel="noopener" hidden>Solscan ↗</a></div>
+    <div class="sub"><div class="slider" style="margin:0"><label for="ptr">Treasury</label><input type="range" id="ptr" min="0.5" max="50" step="0.5" value="5"><output id="ptrO">5 SOL</output></div></div>
+    <div class="sub"><div class="k" style="margin-bottom:12px">The brief, word for word</div><pre class="brief" id="pb">—</pre></div>
+    <div class="sub"><div class="k" style="margin-bottom:6px">Rules, run now</div><div class="checks" id="pc"></div></div>
+    <div class="sub" style="border:0"><div class="k" style="margin-bottom:12px">Allowed this hour</div><div class="verdict" id="pv"></div>
+      <p class="note">The rules are code and run here, live. The mind picks one allowed move. It wakes at launch.</p></div>
+  </div>
+</div>
+<div style="height:120px"></div>
+</div></main>
+<footer class="foot"><div class="wrap"><a class="wm" href="/" style="font-size:20px"><i></i>soul</a><span>Every coin is born with a soul.</span><span class="sp"><a href="/write">write</a><a href="/watch">watch</a><a href="/docs">docs</a><a href="/status">status</a><a data-cfg="x" hidden target="_blank" rel="noopener">𝕏</a></span></div></footer>
+</body></html>

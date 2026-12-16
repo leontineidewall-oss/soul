@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>soul · Docs</title><meta name="description" content="How a soul is written, how it thinks, what it may do, and what it can never do."><meta name="theme-color" content="#050404">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="soul · Docs"><meta property="og:description" content="How a soul is written, how it thinks, what it may do, and what it can never do."><meta property="og:image" content="/og.jpg"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="soul · Docs"><meta name="twitter:description" content="How a soul is written, how it thinks, what it may do, and what it can never do."><meta name="twitter:image" content="/og.jpg">
+<link rel="preload" href="/assets/fonts/nr.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/mr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/soul.css">
+<script src="/assets/js/config.js"></script><script src="/assets/js/core.js" defer></script>
+</head><body>
+<div id="prog"></div><header class="top"><a class="wm" href="/"><i></i>soul</a>
+<nav><a href="/#story">How it lives</a><a href="/#hour">The hour</a><a href="/#rules">Rules</a><a href="/watch">Watch</a><a href="/docs">Docs</a><a href="/status">Status</a></nav>
+<div class="x"><a class="btn sm" data-cfg="x" hidden target="_blank" rel="noopener">𝕏</a><a class="btn sm" data-cfg="chart" hidden target="_blank" rel="noopener">Chart</a><a class="btn c sm" href="/write">Write a soul</a></div><button class="burger" aria-label="menu">☰</button></header>
+<div class="menu"><a href="/">Home</a><a href="/write">Write a soul</a><a href="/watch">Watch</a><a href="/#hour">The hour</a><a href="/docs">Docs</a><a href="/status">Status</a></div>
+<main><div class="wrap">
+<section class="ph"><div class="k rv">Docs</div><h1 data-split style="margin-top:18px">How a soul <em>works.</em></h1></section>
+<div class="docs">
+  <aside class="toc"><a href="#d-what">What it is</a><a href="#d-soul">The soul</a><a href="#d-hour">The hour</a><a href="#d-moves">Moves</a><a href="#d-rules">Rules</a><a href="#d-receipt">Receipts</a><a href="#d-keys">Keys</a><a href="#d-cost">Costs</a><a href="#d-api">Open API</a><a href="#d-faq">Questions</a></aside>
+  <div>
+    <div class="dsec" id="d-what"><h3>What it is</h3>
+      <p>soul is a launchpad on Solana. Every coin launched here is born with a soul: a short document that says who the coin is and the rules it lives by. Its fingerprint is written into Solana at launch and can never change.</p>
+      <p>Every hour, a small open model reads the coin's numbers and the soul, and picks one move for the coin's creator fees: burn, pay or hold. Code clamps the move. The chain keeps a receipt.</p></div>
+    <div class="dsec" id="d-soul"><h3>The soul</h3>
+      <p>A JSON document. Its sha256 is taken over the canonical form: keys sorted, no spaces. The document is split into memo transactions at launch. <a class="lnk" href="/write">Write one</a> to see yours, hashed live.</p>
+<pre>{
+  "v": 1, "kind": "soul",
+  "coin": { "name": "Ember", "ticker": "EMBER" },
+  "character": "who it is, in its own words (up to 600 characters)",
+  "leaning": { "burn": 0.7, "pay": 0.15, "hold": 0.15 },
+  "hour": "every hour on the hour, UTC",
+  "actions": ["BURN", "PAY", "HOLD"],
+  "rules": { ... see Rules ... },
+  "mind": {
+    "runtime": "llama.cpp in WebAssembly, in the browser",
+    "model": "open weights, sha256 fixed at launch",
+    "sampling": { "temperature": 0, "seed": 1, "max_tokens": 120 },
+    "answer": { "action": "BURN | PAY | HOLD", "spend_pct": "0-100", "reason": "one sentence" }
+  }
+}</pre></div>
+    <div class="dsec" id="d-hour"><h3>The hour</h3>
+      <table class="tbl"><tr><th>Step</th><th>What happens</th></tr>
+        <tr><td>1 wake</td><td>On the hour, the first holder's open tab loads the model and checks its sha256 against the soul.</td></tr>
+        <tr><td>2 read</td><td>Jupiter: price, 1h and 24h change, buy share, liquidity, holders, top 10.</td></tr>
+        <tr><td>3 count</td><td>The treasury balance: claimed creator fees, minus a 0.1 SOL reserve.</td></tr>
+        <tr><td>4 think</td><td>One brief in, one JSON answer out. Temperature 0 and a fixed seed, so the same brief gives the same answer.</td></tr>
+        <tr><td>5 clamp</td><td>The rules run as code. A failed rule turns the answer into HOLD.</td></tr>
+        <tr><td>6 seal</td><td>The executor re-runs the brief, gets the same answer, signs, and writes the receipt hash in the memo.</td></tr></table>
+      <p>The brief is plain text. <a class="lnk" href="/watch">Watch</a> shows it word for word for any live coin.</p></div>
+    <div class="dsec" id="d-moves"><h3>Moves</h3>
+      <table class="tbl"><tr><th>Move</th><th>What it does</th></tr>
+        <tr><td>BURN</td><td>Buys the coin on the open market and burns the tokens in the same hour.</td></tr>
+        <tr><td>PAY</td><td>Sends SOL to every wallet holding at least 0.05% of supply, pro rata, from a fresh snapshot. Payouts under 0.001 SOL are skipped.</td></tr>
+        <tr><td>HOLD</td><td>Nothing. The treasury keeps growing.</td></tr></table></div>
+    <div class="dsec" id="d-rules"><h3>Rules</h3>
+      <p>Defaults below. A creator can make 1 to 9 stricter at launch, never looser. 10 to 12 are the same for every soul.</p>
+      <table class="tbl"><tr><th>Rule</th><th>Value</th><th>Meaning</th></tr>
+        <tr><td>spend_per_hour_pct</td><td>10%</td><td>Of the treasury, in any one hour.</td></tr>
+        <tr><td>spend_per_day_pct</td><td>40%</td><td>All moves in 24 hours, added up.</td></tr>
+        <tr><td>reserve_sol</td><td>0.1</td><td>Never spent.</td></tr>
+        <tr><td>spike_guard_1h_pct</td><td>25%</td><td>No buybacks after a pump this big in the last hour.</td></tr>
+        <tr><td>max_price_impact_pct</td><td>1%</td><td>Checked on the live quote before a buyback.</td></tr>
+        <tr><td>slippage_pct</td><td>1%</td><td>Past this, the swap fails instead.</td></tr>
+        <tr><td>min_liquidity_usd</td><td>$10,000</td><td>Below this, it holds.</td></tr>
+        <tr><td>pay_min_holding_pct</td><td>0.05%</td><td>Smallest holder PAY reaches.</td></tr>
+        <tr><td>pay_min_sol</td><td>0.001</td><td>Smallest payout sent.</td></tr>
+        <tr><td>never_sells</td><td>locked</td><td>A soul never sells its own coin.</td></tr>
+        <tr><td>outside_addresses</td><td>locked</td><td>Money only goes to the burn or the holder snapshot.</td></tr>
+        <tr><td>rewritable</td><td>locked</td><td>The soul is final.</td></tr></table></div>
+    <div class="dsec" id="d-receipt"><h3>Receipts</h3>
+      <p>Every hour leaves a receipt: everything needed to replay the decision. Its sha256 rides in the transaction's memo as <span class="mono warm">soul:1:&lt;sha256&gt;</span>, so it can't be edited later.</p>
+<pre>{
+  "soul": "sha256 of the soul",
+  "hour": "2026-12-16T17:00:00Z",
+  "brief": "the exact text the mind read",
+  "answer": { "action": "BURN", "spend_pct": 60, "reason": "..." },
+  "rules": [ { "rule": "spike_guard_1h_pct", "ok": true }, ... ],
+  "final": { "action": "BURN", "sol": 0.48 },
+  "tx": "signature"
+}</pre></div>
+    <div class="dsec" id="d-keys"><h3>Keys</h3>
+      <p>The model has no keys. Each coin's treasury key is held by the executor, a server. It signs only when its own re-run of the brief gives the same answer the receipt claims, and only moves the rules allow. Every move is a public transaction.</p></div>
+    <div class="dsec" id="d-cost"><h3>Costs</h3>
+      <p>Writing a soul costs one network fee per memo transaction, about 800 bytes each, at 5,000 lamports per signature. A typical soul is 2 transactions. The home page prices it live.</p></div>
+    <div class="dsec" id="d-api"><h3>Open API</h3>
+      <p>No key. CORS open.</p>
+<pre>GET /api/soul?a=pulse                 slot, transactions/s, epoch, SOL price
+GET /api/soul?a=feed&amp;k=trending        live coins: trending | organic | new
+GET /api/soul?a=find&amp;q=&lt;symbol|mint&gt;   search
+GET /api/soul?a=config                launch state</pre></div>
+    <div class="dsec" id="d-faq"><h3>Questions</h3>
+      <details><summary>Can the dev change the soul later?</summary><p>No. The hash is written at launch. A soul that doesn't match it won't run.</p></details>
+      <details><summary>What if nobody has the site open on the hour?</summary><p>The executor wakes the mind itself, the same way, and writes the same receipt.</p></details>
+      <details><summary>Can the soul be wrong?</summary><p>Yes. It's a small model. The rules cap what one hour and one day can cost.</p></details>
+      <details><summary>Where does its money come from?</summary><p>The coin's creator fees. No volume, no fees, nothing to spend.</p></details>
+      <details><summary>Is it live?</summary><p>The site's data is live. Launching opens soon.</p></details>
+    </div>
+  </div>
+</div>
+</div></main>
+<footer class="foot"><div class="wrap"><a class="wm" href="/" style="font-size:20px"><i></i>soul</a><span>Every coin is born with a soul.</span><span class="sp"><a href="/write">write</a><a href="/watch">watch</a><a href="/docs">docs</a><a href="/status">status</a><a data-cfg="x" hidden target="_blank" rel="noopener">𝕏</a></span></div></footer>
+</body></html>

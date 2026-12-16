@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>soul · Write a soul</title><meta name="description" content="Name a coin, tell it who it is, set its rules. The exact document that goes into Solana at launch."><meta name="theme-color" content="#050404">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="soul · Write a soul"><meta property="og:description" content="Name a coin, tell it who it is, set its rules. The exact document that goes into Solana at launch."><meta property="og:image" content="/og.jpg"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="soul · Write a soul"><meta name="twitter:description" content="Name a coin, tell it who it is, set its rules. The exact document that goes into Solana at launch."><meta name="twitter:image" content="/og.jpg">
+<link rel="preload" href="/assets/fonts/nr.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/mr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/soul.css">
+<script src="/assets/js/config.js"></script><script src="/assets/js/core.js" defer></script><script src="/assets/js/orb.js" defer></script><script src="/assets/js/write.js" defer></script>
+</head><body>
+<div id="prog"></div><header class="top"><a class="wm" href="/"><i></i>soul</a>
+<nav><a href="/#story">How it lives</a><a href="/#hour">The hour</a><a href="/#rules">Rules</a><a href="/watch">Watch</a><a href="/docs">Docs</a><a href="/status">Status</a></nav>
+<div class="x"><a class="btn sm" data-cfg="x" hidden target="_blank" rel="noopener">𝕏</a><a class="btn sm" data-cfg="chart" hidden target="_blank" rel="noopener">Chart</a><a class="btn c sm" href="/write">Write a soul</a></div><button class="burger" aria-label="menu">☰</button></header>
+<div class="menu"><a href="/">Home</a><a href="/write">Write a soul</a><a href="/watch">Watch</a><a href="/#hour">The hour</a><a href="/docs">Docs</a><a href="/status">Status</a></div>
+<main><div class="wrap">
+<section class="ph">
+  <div class="k rv">Write a soul</div>
+  <h1 data-split style="margin-top:18px">Give it <em>a soul.</em></h1>
+  <p class="lead rv d2">Name it. Tell it who it is. Set its rules. On the right is the exact document that goes into Solana at launch, hashed as you type.</p>
+</section>
+<div class="studio">
+  <div class="card rv">
+    <div class="fld"><label>Start from</label><div class="chips" id="pre"><button class="tab on" data-p="burner">Ember · burns</button><button class="tab" data-p="giver">Tithe · pays</button><button class="tab" data-p="stoic">Stoa · waits</button><button class="tab" data-p="blank">Blank</button></div></div>
+    <div class="row2">
+      <div class="fld"><label for="nm">Name</label><input id="nm" maxlength="32" autocomplete="off"></div>
+      <div class="fld"><label for="tk">Ticker</label><input id="tk" maxlength="10" autocomplete="off" style="text-transform:uppercase"></div>
+    </div>
+    <div class="fld"><label for="ch">Who it is <output id="chn">0 / 600</output></label><textarea id="ch" maxlength="600"></textarea></div>
+    <div class="fld"><label>Leaning <output id="lnO"></output></label><div class="mix"><i id="mB" style="background:#ffb98a"></i><i id="mP" style="background:#9fd8b4"></i><i id="mH" style="background:#8f887d"></i></div></div>
+    <div class="fld"><label for="lb">Burn <output id="lbO"></output></label><input type="range" id="lb" min="0" max="100" value="70"></div>
+    <div class="fld"><label for="lp">Pay <output id="lpO"></output></label><input type="range" id="lp" min="0" max="100" value="15"></div>
+    <div class="fld"><label for="lh">Hold <output id="lhO"></output></label><input type="range" id="lh" min="0" max="100" value="15"></div>
+    <div class="hr" style="margin:10px 0 24px"></div>
+    <div class="fld"><label for="rh">Most per hour <output id="rhO"></output></label><input type="range" id="rh" min="1" max="10" value="10"></div>
+    <div class="fld"><label for="rd">Most per day <output id="rdO"></output></label><input type="range" id="rd" min="5" max="40" value="40"></div>
+    <div class="fld"><label for="rs">Spike guard <output id="rsO"></output></label><input type="range" id="rs" min="5" max="25" value="25"></div>
+    <p class="note">Rules can only get stricter than the defaults. Sells, outside addresses and rewrites stay locked.</p>
+  </div>
+  <div class="panel rv d1" style="top:90px">
+    <div class="hd"><canvas id="wo" style="width:44px;height:44px"></canvas><div><b id="wn">—</b><div class="mono dim" style="font-size:12px" id="wt">—</div></div><span class="mono dim" style="margin-left:auto;font-size:11px;letter-spacing:.14em">SOUL v1</span></div>
+    <pre class="doc" id="doc"></pre>
+    <div class="kv">
+      <div style="grid-column:1/-1;border-right:0"><span>sha256</span><b class="hash" id="wh">—</b></div>
+      <div><span>Size</span><b id="wb">—</b></div><div><span>Memo transactions</span><b id="wx">—</b></div>
+      <div><span>Network fees</span><b id="ws">—</b></div><div><span>In dollars</span><b id="wu">—</b></div>
+    </div>
+    <div style="padding:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <button class="btn" id="dl">Download soul.json</button><button class="btn c" id="go" disabled>Launch</button>
+      <span class="note" id="gs" style="margin:0">launching opens soon · everything here is real</span>
+    </div>
+  </div>
+</div>
+<div style="height:120px"></div>
+</div></main>
+<footer class="foot"><div class="wrap"><a class="wm" href="/" style="font-size:20px"><i></i>soul</a><span>Every coin is born with a soul.</span><span class="sp"><a href="/write">write</a><a href="/watch">watch</a><a href="/docs">docs</a><a href="/status">status</a><a data-cfg="x" hidden target="_blank" rel="noopener">𝕏</a></span></div></footer>
+</body></html>
